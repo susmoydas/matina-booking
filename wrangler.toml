@@ -14,7 +14,7 @@ SMS_FROM = "InfoSMS"       # sender ID approved by Sparrow SMS
 [[d1_databases]]
 binding = "DB"
 database_name = "matina-booking"
-database_id = "REPLACE_WITH_CLIENT_D1_ID"
+database_id = "965c2c5d-5232-4a8a-8154-35664a26ee5d"
 
 # Secrets (never put in this file):
 #   npx wrangler secret put SMS_TOKEN

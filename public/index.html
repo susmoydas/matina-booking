@@ -79,7 +79,7 @@
 
   /* ---------- date strip ---------- */
   .dates-head{display:flex;justify-content:space-between;align-items:baseline}
-  .dates-head b{font-family:"DM Serif Display",serif;font-weight:400;font-size:15px;color:var(--muted)}
+  .dates-head b{font-family:Poppins,system-ui,sans-serif;font-weight:500;font-size:13px;color:var(--muted)}
   .dates{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;scroll-snap-type:x mandatory}
   .dates::-webkit-scrollbar{display:none}
   .dates button{flex:none;width:52px;padding:9px 0;border-radius:14px;border:1px solid #f1dbe4;background:var(--white);
@@ -93,6 +93,11 @@
   .times button{padding:9px 0;border:1px solid #f1dbe4;border-radius:12px;background:var(--white);
     font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink);transition:.15s}
   .times button.on{border-color:var(--rose);color:var(--rose);background:#fde3ec}
+  .times button.custom-btn{grid-column:span 2}
+  .custom{display:none;align-items:center;gap:10px;margin-top:8px}
+  .custom.show{display:flex}
+  .custom .field{flex:1}
+  .custom small{font-size:11.5px;color:var(--muted)}
   .times button:disabled{background:none;border-color:transparent;color:#d5c3cc;cursor:not-allowed;text-decoration:line-through}
 
   .submit{margin-top:20px;width:100%;padding:15px;border:none;border-radius:16px;cursor:pointer;
@@ -176,7 +181,7 @@
     <img class="logo" src="logo-round.png" alt="Matina Beauty Salon">
     <div>
       <h1>Book your <em>moment</em></h1>
-      <p class="sub">Matina Beauty Salon · Nails, Lashes & Spa</p>
+      <p class="sub">Matina Nail &amp; Spa · Beauty Salon</p>
     </div>
   </header>
 
@@ -217,6 +222,13 @@
 
       <div class="step">Time</div>
       <div class="times" id="times"></div>
+      <div class="custom" id="custom">
+        <div class="field">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <input id="ctime" type="time" min="10:00" max="19:50" step="300" aria-label="Custom time">
+        </div>
+        <small>10:00 – 19:50</small>
+      </div>
 
       <button class="submit" id="btn" type="submit">Confirm Booking</button>
       <p class="err" id="err"></p>
@@ -236,9 +248,21 @@
   <footer>© Matina Beauty Salon · Nepal</footer>
 </div>
 
+<script src="config.js"></script>
 <script>
-// Set to your Worker URL when frontend & API are on different domains. Empty = same origin.
-const API_BASE = "";
+// Backend URL comes from config.js (empty = same site, e.g. when served by the Cloudflare Worker).
+const API_BASE = (window.MATINA_API || "").replace(/\/$/,"");
+async function api(path, opts){
+  let r;
+  try{ r = await fetch(API_BASE + path, opts); }
+  catch{ throw new Error("Can't reach the booking server. Please check your internet and try again."); }
+  const ct = r.headers.get("content-type") || "";
+  if(!ct.includes("application/json")) throw new Error("Booking server is not connected. Please contact the salon.");
+  const d = await r.json();
+  if(!r.ok) throw new Error(d.error || "Something went wrong. Please try again.");
+  return d;
+}
+const OPEN = "10:00", CLOSE = "19:50";
 const SLOTS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
 const DAYS_AHEAD = 30;
 const $ = id => document.getElementById(id);
@@ -282,16 +306,31 @@ const setMonth = d => $("month").textContent = d.toLocaleString("en",{month:"lon
 /* ---------- time slots ---------- */
 async function loadSlots(){
   time = ""; let taken = [];
-  try{ const r = await fetch(`${API_BASE}/api/slots?date=${selDate}`); if(r.ok) taken = (await r.json()).taken || []; }catch{}
+  try{ taken = (await api(`/api/slots?date=${selDate}`)).taken || []; }catch{}
+  $("custom").classList.remove("show"); $("ctime").value = "";
   const isToday = selDate === iso(today), h = new Date().getHours();
   $("times").innerHTML = "";
   SLOTS.forEach(s=>{
     const b = document.createElement("button"); b.type="button"; b.textContent=s;
     if(taken.includes(s) || (isToday && +s.slice(0,2) <= h)) b.disabled = true;
-    b.onclick = ()=>{ document.querySelectorAll(".times button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); time=s; };
+    b.onclick = ()=>{ clearTimes(); b.classList.add("on"); time=s; $("custom").classList.remove("show"); };
     $("times").appendChild(b);
   });
+  const c = document.createElement("button"); c.type="button"; c.className="custom-btn"; c.textContent="Custom time";
+  c.onclick = ()=>{ clearTimes(); c.classList.add("on"); time=""; $("custom").classList.add("show"); $("ctime").focus(); };
+  $("times").appendChild(c);
+  window._taken = taken;
 }
+const clearTimes = ()=> document.querySelectorAll(".times button").forEach(x=>x.classList.remove("on"));
+$("ctime").onchange = ()=>{
+  const v = $("ctime").value; time = "";
+  if(!v) return;
+  const now = new Date(), nowHM = pad(now.getHours())+":"+pad(now.getMinutes());
+  if(v < OPEN || v > CLOSE) return $("err").textContent = "Please choose a time between 10:00 and 19:50.";
+  if(selDate === iso(today) && v <= nowHM) return $("err").textContent = "That time has already passed today.";
+  if((window._taken||[]).includes(v)) return $("err").textContent = "That time is already booked.";
+  $("err").textContent = ""; time = v;
+};
 
 /* ---------- returning customer auto-fill ---------- */
 let lookedUp = "";
@@ -301,7 +340,7 @@ $("phone").oninput = async e=>{
   if(v === lookedUp || !/^9[78]\d{8}$/.test(v)) return;
   lookedUp = v;
   try{
-    const d = await (await fetch(`${API_BASE}/api/customer?phone=${v}`)).json();
+    const d = await api(`/api/customer?phone=${v}`);
     if(!d.found) return;
     $("name").value = d.name;
     $("welcomeText").innerHTML = `Welcome back, <b>${d.name.replace(/</g,"&lt;")}</b> · <b>${d.points} points</b>. Just pick a service.`;
@@ -321,10 +360,8 @@ $("form").onsubmit = async e=>{
   if(!time) return $("err").textContent="Please pick a time.";
   $("btn").disabled=true; $("btn").textContent="Booking…";
   try{
-    const r = await fetch(`${API_BASE}/api/book`,{method:"POST",headers:{"Content-Type":"application/json"},
+    const d = await api(`/api/book`,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({phone,name,service,date,time})});
-    const d = await r.json();
-    if(!r.ok) throw new Error(d.error||"Booking failed");
     $("form").style.display="none"; $("done").style.display="block";
     $("pts").textContent=`+${d.pointsEarned} points · Total ${d.totalPoints}`;
     const nice = new Date(date+"T00:00").toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short"});

@@ -3,7 +3,7 @@
 // Static frontend in ../public is served via [assets] in wrangler.toml.
 
 const POINTS = { "Nails": 50, "Lash": 50, "Pedicure": 40, "Manicure": 40, "All Combo": 150 };
-const SLOTS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+const OPEN = "10:00", CLOSE = "19:50"; // bookable times (any minute, incl. custom times)
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
@@ -43,7 +43,8 @@ export default {
       if (!name) return json({ error: "Name is required" }, 400);
       if (!POINTS[service]) return json({ error: "Invalid service" }, 400);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return json({ error: "Invalid date" }, 400);
-      if (!SLOTS.includes(time)) return json({ error: "Invalid time" }, 400);
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || "") || time < OPEN || time > CLOSE)
+        return json({ error: "Please choose a time between 10:00 and 19:50." }, 400);
 
       const clash = await env.DB.prepare(
         "SELECT 1 FROM bookings WHERE date=? AND time=? AND status='confirmed'").bind(date, time).first();
