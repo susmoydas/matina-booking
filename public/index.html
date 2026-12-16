@@ -94,17 +94,11 @@
     font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink);transition:.15s}
   .times button.on{border-color:var(--rose);color:var(--rose);background:#fde3ec}
   .times button.custom-btn{grid-column:span 2}
-  .custom{display:none;margin-top:8px;padding:10px;border:1px solid #f1dbe4;border-radius:14px;background:var(--white)}
-  .custom.show{display:block}
-  .custom .lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:0 2px 6px}
-  .custom .lbl b{color:var(--rose);font-weight:600;font-size:13px}
-  .chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
-  .chips:last-child{margin-bottom:0}
-  .chips::-webkit-scrollbar{display:none}
-  .chips button{flex:1 0 auto;min-width:38px;padding:7px 0;border:1px solid #f1dbe4;border-radius:10px;background:#fff;
-    font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
-  .chips button.on{border-color:var(--rose);color:var(--rose);background:#fde3ec}
-  .chips button:disabled{opacity:.35;cursor:default}
+  .custom{display:none;align-items:center;gap:10px;margin-top:8px}
+  .custom.show{display:flex}
+  .custom .field{flex:none;width:150px;padding-right:10px}
+  .custom .field input{padding:10px 0;font-weight:600}
+  .custom small{font-size:11.5px;color:var(--muted)}
   .times button:disabled{background:none;border-color:transparent;color:#d5c3cc;cursor:not-allowed;text-decoration:line-through}
 
   .submit{margin-top:20px;width:100%;padding:15px;border:none;border-radius:16px;cursor:pointer;
@@ -230,9 +224,11 @@
       <div class="step">Time</div>
       <div class="times" id="times"></div>
       <div class="custom" id="custom">
-        <div class="lbl"><span>Hour · Minute</span><b id="cval">--:--</b></div>
-        <div class="chips" id="chours"></div>
-        <div class="chips" id="cmins"></div>
+        <div class="field">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <input id="ctime" type="time" min="10:00" max="19:50" step="300" aria-label="Custom time">
+        </div>
+        <small>10:00 – 19:50</small>
       </div>
 
       <button class="submit" id="btn" type="submit">Confirm Booking</button>
@@ -312,7 +308,7 @@ const setMonth = d => $("month").textContent = d.toLocaleString("en",{month:"lon
 async function loadSlots(){
   time = ""; let taken = [];
   try{ taken = (await api(`/api/slots?date=${selDate}`)).taken || []; }catch{}
-  $("custom").classList.remove("show"); cH=cM=""; drawCustom();
+  $("custom").classList.remove("show"); $("ctime").value = "";
   const isToday = selDate === iso(today), h = new Date().getHours();
   $("times").innerHTML = "";
   SLOTS.forEach(s=>{
@@ -322,26 +318,20 @@ async function loadSlots(){
     $("times").appendChild(b);
   });
   const c = document.createElement("button"); c.type="button"; c.className="custom-btn"; c.textContent="Custom time";
-  c.onclick = ()=>{ clearTimes(); c.classList.add("on"); time=""; $("custom").classList.add("show"); cH=cM=""; drawCustom(); };
+  c.onclick = ()=>{ clearTimes(); c.classList.add("on"); time=""; $("custom").classList.add("show"); $("ctime").focus(); };
   $("times").appendChild(c);
   window._taken = taken;
 }
 const clearTimes = ()=> document.querySelectorAll(".times button").forEach(x=>x.classList.remove("on"));
-let cH="", cM="";
-function drawCustom(){
-  const now=new Date(), nowHM=pad(now.getHours())+":"+pad(now.getMinutes()), isToday=selDate===iso(today);
-  const ok = v => !(isToday && v<=nowHM) && !(window._taken||[]).includes(v) && v>=OPEN && v<=CLOSE;
-  const row=(el,items,cur,set,test)=>{ $(el).innerHTML=""; items.forEach(x=>{
-    const b=document.createElement("button"); b.type="button"; b.textContent=x;
-    if(x===cur) b.classList.add("on"); if(!test(x)) b.disabled=true;
-    b.onclick=()=>{ set(x); drawCustom(); }; $(el).appendChild(b); }); };
-  const H=["10","11","12","13","14","15","16","17","18","19"], M=["00","05","10","15","20","25","30","35","40","45","50","55"];
-  row("chours",H,cH,x=>{cH=x; if(cM&&!ok(x+":"+cM)) cM="";},h=>M.some(m=>ok(h+":"+m)));
-  row("cmins",M,cM,x=>cM=x,m=>!cH||ok(cH+":"+m));
-  time = (cH&&cM&&ok(cH+":"+cM)) ? cH+":"+cM : "";
-  $("cval").textContent = time || (cH? cH+":--" : "--:--");
-  if(time) $("err").textContent="";
-}
+$("ctime").onchange = ()=>{
+  const v = $("ctime").value; time = "";
+  if(!v) return;
+  const now = new Date(), nowHM = pad(now.getHours())+":"+pad(now.getMinutes());
+  if(v < OPEN || v > CLOSE) return $("err").textContent = "Please choose a time between 10:00 and 19:50.";
+  if(selDate === iso(today) && v <= nowHM) return $("err").textContent = "That time has already passed today.";
+  if((window._taken||[]).includes(v)) return $("err").textContent = "That time is already booked.";
+  $("err").textContent = ""; time = v;
+};
 
 /* ---------- returning customer auto-fill ---------- */
 let lookedUp = "";
