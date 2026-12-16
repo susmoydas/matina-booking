@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS bookings (
+  id TEXT PRIMARY KEY, phone TEXT NOT NULL, name TEXT NOT NULL, service TEXT NOT NULL,
+  date TEXT NOT NULL, time TEXT NOT NULL, points INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'confirmed', created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_bookings_slot ON bookings(date, time);
+CREATE TABLE IF NOT EXISTS customers (
+  phone TEXT PRIMARY KEY, name TEXT NOT NULL, points INTEGER NOT NULL DEFAULT 0
+);

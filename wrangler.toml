@@ -1,0 +1,21 @@
+name = "matina-booking"
+main = "backend/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+SMS_MODE = "test"          # change to "live" on the client's account
+SMS_FROM = "InfoSMS"       # sender ID approved by Sparrow SMS
+
+[[d1_databases]]
+binding = "DB"
+database_name = "matina-booking"
+database_id = "REPLACE_WITH_CLIENT_D1_ID"
+
+# Secrets (never put in this file):
+#   npx wrangler secret put SMS_TOKEN
+#   npx wrangler secret put ADMIN_KEY

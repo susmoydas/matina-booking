@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an Appointment · Matina Beauty Salon</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<meta name="theme-color" content="#f7c3d5">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#d4567f; --rose-soft:#fbe4ec; --blush:#fff6f9; --ink:#33212a; --muted:#9b8290;
+    --hair:rgba(212,86,127,.14); --gold:#c99a2e; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#fbd6e2;overflow-x:hidden}
+
+  /* ---------- animated pink sky ---------- */
+  .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:linear-gradient(170deg,#f4b6cc,#f9cfdd 35%,#fde3ea 65%,#fff3f6);
+    background-size:100% 160%;animation:skyShift 18s ease-in-out infinite alternate}
+  @keyframes skyShift{from{background-position:0 0}to{background-position:0 100%}}
+  .glow{position:absolute;width:420px;height:420px;border-radius:50%;top:-120px;right:-120px;
+    background:radial-gradient(circle,rgba(255,244,228,.95),rgba(255,236,226,.4) 40%,transparent 70%);
+    animation:breathe 9s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
+  .cloud{position:absolute;left:0;filter:blur(6px);opacity:.9;animation:drift linear infinite}
+  .cloud svg{display:block;width:100%;height:auto}
+  @keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(120vw)}}
+  .petal{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:60% 0 60% 0;
+    background:rgba(255,255,255,.75);animation:rise linear infinite}
+  @keyframes rise{to{transform:translate(40px,-110vh) rotate(360deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.sky,.glow,.cloud,.petal{animation:none}}
+
+  /* ---------- layout ---------- */
+  .wrap{width:100%;max-width:460px;margin:0 auto;padding:26px 16px 22px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .logo{width:58px;height:58px;flex:none}
+  h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:27px;line-height:1.1}
+  h1 em{color:var(--rose)}
+  .sub{color:#7d6170;font-size:12.5px;margin-top:3px;letter-spacing:.2px}
+
+  .card{background:rgba(255,250,252,.94);border-radius:26px;padding:20px 18px;backdrop-filter:blur(10px)}
+  .step{font-size:14px;font-weight:600;color:var(--ink);margin:20px 0 10px}
+  .step:first-child{margin-top:0}
+
+  .field{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid #efd3de;
+    border-radius:14px;padding:0 14px;transition:border-color .2s}
+  .field:focus-within{border-color:var(--rose);background:#fff9fb}
+  .field svg{flex:none;width:17px;height:17px;stroke:var(--rose);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .field .cc{font-size:14.5px;color:var(--muted)}
+  .field input{flex:1;border:none;outline:none;background:none;font:inherit;font-size:15px;padding:13px 0;color:var(--ink);min-width:0}
+  .field input::placeholder{color:#b598a6}
+  .gap{height:8px}
+
+  .welcome{display:none;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:14px;
+    background:#fff8e9;font-size:12.5px;line-height:1.5;color:#6b5320}
+  .welcome.show{display:flex}
+  .welcome svg{flex:none;width:26px;height:26px}
+  .welcome b{color:#8a6510}
+
+  /* ---------- services ---------- */
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .svc{position:relative;cursor:pointer}
+  .svc input{position:absolute;opacity:0;pointer-events:none}
+  .tile{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid #f1dbe4;
+    border-radius:16px;padding:8px 10px;transition:.2s;height:72px}
+  .tile svg{width:54px;height:54px;flex:none;background:#fde3ec;border-radius:14px;padding:5px}
+  .tile span{display:block;font-size:14px;font-weight:600}
+  .tile small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .svc input:checked + .tile{border-color:var(--rose);background:#fde3ec}
+  .svc input:checked + .tile svg{background:var(--white)}
+  .svc input:focus-visible + .tile{border-color:var(--rose)}
+  .svc.combo{grid-column:span 2}
+  .tag{position:absolute;top:6px;right:8px;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    color:#8a6510;display:none}
+  .svc.last .tag{display:block}
+
+  /* ---------- date strip ---------- */
+  .dates-head{display:flex;justify-content:space-between;align-items:baseline}
+  .dates-head b{font-family:"DM Serif Display",serif;font-weight:400;font-size:15px;color:var(--muted)}
+  .dates{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;scroll-snap-type:x mandatory}
+  .dates::-webkit-scrollbar{display:none}
+  .dates button{flex:none;width:52px;padding:9px 0;border-radius:14px;border:1px solid #f1dbe4;background:var(--white);
+    font:inherit;cursor:pointer;color:var(--ink);scroll-snap-align:start;transition:.15s}
+  .dates button small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .dates button b{display:block;font-size:17px;font-weight:600;margin-top:2px}
+  .dates button.on{border-color:var(--rose);background:#fde3ec;color:var(--rose)}
+  .dates button.on small{color:var(--rose)}
+
+  .times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .times button{padding:9px 0;border:1px solid #f1dbe4;border-radius:12px;background:var(--white);
+    font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink);transition:.15s}
+  .times button.on{border-color:var(--rose);color:var(--rose);background:#fde3ec}
+  .times button:disabled{background:none;border-color:transparent;color:#d5c3cc;cursor:not-allowed;text-decoration:line-through}
+
+  .submit{margin-top:20px;width:100%;padding:15px;border:none;border-radius:16px;cursor:pointer;
+    background:var(--rose);color:var(--white);font:inherit;font-weight:700;font-size:15px;letter-spacing:.3px;transition:background .2s}
+  .submit:hover{background:#c0466f}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .err{color:#c0392b;font-size:12.5px;margin-top:10px;min-height:15px;text-align:center}
+
+  /* ---------- done ---------- */
+  .done{display:none;text-align:center}
+  .done svg.hero{width:84px;height:84px;margin:4px auto 8px;display:block}
+  .done h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px}
+  .done p{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .points{margin:14px auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+    background:#fff8e9;color:#8a6510;font-weight:700;font-size:13px}
+  .points svg{width:16px;height:16px}
+  .summary{text-align:left;background:var(--blush);border-radius:16px;padding:4px 14px;font-size:13.5px}
+  .summary div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair)}
+  .summary div:last-child{border:none}
+  .summary span{color:var(--muted)}
+  .test{background:#fff8e9;color:#6b5320;font-size:11.5px;padding:10px;border-radius:12px;margin-top:12px;
+    display:none;word-break:break-word;text-align:left}
+  footer{text-align:center;color:#8f6f80;font-size:11.5px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- animated pink sky -->
+<div class="sky" aria-hidden="true">
+  <div class="glow"></div>
+  <div id="clouds"></div>
+  <div id="petals"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-nails" viewBox="0 0 64 64">
+      <path d="M22 62V34c0-6 4-10 10-10s10 4 10 10v28z" fill="#f3cdbb"/>
+      <path d="M24.5 36c0-10 3-22 7.5-28 4.5 6 7.5 18 7.5 28 0 3-3.5 5-7.5 5s-7.5-2-7.5-5z" fill="#d4567f"/>
+      <path d="M29 30c0-6 1.5-12 3-15" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75"/>
+      <path d="M50 14l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#c99a2e"/>
+    </symbol>
+    <symbol id="i-lash" viewBox="0 0 64 64">
+      <path d="M10 28c12 14 32 14 44 0" fill="none" stroke="#33212a" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="#33212a" stroke-width="2.6" stroke-linecap="round">
+        <path d="M15 33l-4 6"/><path d="M22 37l-2.5 7"/><path d="M32 39v7.5"/><path d="M42 37l2.5 7"/><path d="M49 33l4 6"/>
+      </g>
+      <ellipse cx="32" cy="54" rx="12" ry="3" fill="#f6c9d8"/>
+      <path d="M16 18c8-5 24-5 32 0" fill="none" stroke="#d4567f" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pedi" viewBox="0 0 64 64">
+      <path d="M22 26c4-4 18-5 23 0 4 4 3 11 1 17-2 7-1 10-2 13-1 4-5 6-9 6s-8-2-9-6c-1-5 0-8-2-14-2-6-6-12-2-16z" fill="#f3cdbb"/>
+      <g fill="#f3cdbb"><circle cx="24" cy="18" r="6"/><circle cx="33.5" cy="15" r="4.4"/><circle cx="41" cy="17" r="3.8"/><circle cx="47" cy="21.5" r="3.3"/><circle cx="51" cy="27.5" r="2.9"/></g>
+      <g fill="#d4567f"><ellipse cx="24" cy="16.4" rx="3.4" ry="3"/><ellipse cx="33.5" cy="13.8" rx="2.4" ry="2.1"/><ellipse cx="41" cy="16" rx="2" ry="1.8"/><ellipse cx="47" cy="20.6" rx="1.7" ry="1.5"/><ellipse cx="51" cy="26.8" rx="1.5" ry="1.3"/></g>
+    </symbol>
+    <symbol id="i-mani" viewBox="0 0 64 64">
+      <g fill="#f3cdbb">
+        <rect x="17" y="16" width="7.5" height="28" rx="3.75"/><rect x="26" y="9" width="7.5" height="32" rx="3.75"/>
+        <rect x="35" y="11" width="7.5" height="30" rx="3.75"/><rect x="44" y="18" width="7" height="26" rx="3.5"/>
+        <rect x="17" y="32" width="34" height="26" rx="11"/>
+        <rect x="6" y="36" width="7.5" height="22" rx="3.75" transform="rotate(-42 10 47)"/>
+      </g>
+      <g fill="#d4567f">
+        <rect x="18.2" y="16.6" width="5.1" height="7" rx="2.55"/><rect x="27.2" y="9.6" width="5.1" height="7" rx="2.55"/>
+        <rect x="36.2" y="11.6" width="5.1" height="7" rx="2.55"/><rect x="45" y="18.6" width="5" height="6.6" rx="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-combo" viewBox="0 0 64 64">
+      <rect x="12" y="28" width="40" height="28" rx="6" fill="#f6c9d8"/>
+      <rect x="9" y="22" width="46" height="10" rx="4" fill="#d4567f"/>
+      <rect x="29" y="22" width="6" height="34" fill="#fff" opacity=".8"/>
+      <path d="M32 22c-4-9-14-11-14-5 0 4 7 5 14 5zm0 0c4-9 14-11 14-5 0 4-7 5-14 5z" fill="#d4567f"/>
+      <path d="M52 6l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#c99a2e"/>
+      <path d="M10 8l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#c99a2e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo-round.png" alt="Matina Beauty Salon">
+    <div>
+      <h1>Book your <em>moment</em></h1>
+      <p class="sub">Matina Beauty Salon · Nails, Lashes & Spa</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <form id="form" novalidate>
+      <div class="step">Your details</div>
+      <div class="field">
+        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        <span class="cc">+977</span>
+        <input id="phone" type="tel" inputmode="numeric" placeholder="98XXXXXXXX" maxlength="10" autocomplete="tel-national">
+      </div>
+      <div class="gap"></div>
+      <div class="field">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        <input id="name" type="text" placeholder="Full name" autocomplete="name">
+      </div>
+      <div class="welcome" id="welcome">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7-1z" fill="#c99a2e"/></svg>
+        <div id="welcomeText"></div>
+      </div>
+
+      <div class="step">Service</div>
+      <div class="services">
+        <label class="svc" data-s="Nails"><input type="radio" name="service" value="Nails"><div class="tile"><em class="tag">Last</em>
+          <svg viewBox="0 0 64 64"><use href="#i-nails"/></svg><div><span>Nails</span><small>Gel · Art</small></div></div></label>
+        <label class="svc" data-s="Lash"><input type="radio" name="service" value="Lash"><div class="tile"><em class="tag">Last</em>
+          <svg viewBox="0 0 64 64"><use href="#i-lash"/></svg><div><span>Lash</span><small>Extensions</small></div></div></label>
+        <label class="svc" data-s="Pedicure"><input type="radio" name="service" value="Pedicure"><div class="tile"><em class="tag">Last</em>
+          <svg viewBox="0 0 64 64"><use href="#i-pedi"/></svg><div><span>Pedicure</span><small>Spa · Polish</small></div></div></label>
+        <label class="svc" data-s="Manicure"><input type="radio" name="service" value="Manicure"><div class="tile"><em class="tag">Last</em>
+          <svg viewBox="0 0 64 64"><use href="#i-mani"/></svg><div><span>Manicure</span><small>Classic</small></div></div></label>
+        <label class="svc combo" data-s="All Combo"><input type="radio" name="service" value="All Combo"><div class="tile"><em class="tag">Last</em>
+          <svg viewBox="0 0 64 64"><use href="#i-combo"/></svg><div><span>All Combo</span><small>All four services</small></div></div></label>
+      </div>
+
+      <div class="step dates-head">Date <b id="month"></b></div>
+      <div class="dates" id="dates"></div>
+
+      <div class="step">Time</div>
+      <div class="times" id="times"></div>
+
+      <button class="submit" id="btn" type="submit">Confirm Booking</button>
+      <p class="err" id="err"></p>
+    </form>
+
+    <div class="done" id="done">
+      <svg class="hero" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#fbe4ec"/><circle cx="42" cy="42" r="26" fill="#d4567f"/>
+        <path d="M31 42l8 8 15-16" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>You're booked</h2>
+      <p>A confirmation SMS is on its way.</p>
+      <div class="points"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7-1z" fill="#c99a2e"/></svg><span id="pts"></span></div>
+      <div class="summary" id="sum"></div>
+      <div class="test" id="test"></div>
+      <button class="submit" onclick="location.reload()">Book Another</button>
+    </div>
+  </div>
+  <footer>© Matina Beauty Salon · Nepal</footer>
+</div>
+
+<script>
+// Set to your Worker URL when frontend & API are on different domains. Empty = same origin.
+const API_BASE = "";
+const SLOTS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+const DAYS_AHEAD = 30;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = new Date(); today.setHours(0,0,0,0);
+let selDate = iso(today), time = "";
+
+/* ---------- animated sky ---------- */
+(function sky(){
+  const cloud = `<svg viewBox="0 0 200 70"><g fill="#fff"><ellipse cx="100" cy="52" rx="96" ry="18"/><circle cx="62" cy="40" r="26"/><circle cx="104" cy="30" r="32"/><circle cx="144" cy="42" r="22"/></g></svg>`;
+  [[8,180,70,0],[26,120,95,-40],[48,220,80,-20],[70,150,110,-70],[86,200,85,-55]].forEach(([top,w,dur,delay])=>{
+    const c = document.createElement("div"); c.className="cloud"; c.innerHTML=cloud;
+    Object.assign(c.style,{top:top+"%",width:w+"px",animationDuration:dur+"s",animationDelay:delay+"s",opacity:(.6+Math.random()*.35).toFixed(2)});
+    $("clouds").appendChild(c);
+  });
+  for(let i=0;i<14;i++){
+    const p = document.createElement("div"); p.className="petal";
+    const s = 6+Math.random()*8;
+    Object.assign(p.style,{left:Math.random()*100+"%",width:s+"px",height:s+"px",
+      animationDuration:(14+Math.random()*16)+"s",animationDelay:(-Math.random()*30)+"s"});
+    $("petals").appendChild(p);
+  }
+})();
+
+/* ---------- date strip ---------- */
+function drawDates(){
+  const box = $("dates"); box.innerHTML = "";
+  for(let i=0;i<DAYS_AHEAD;i++){
+    const d = new Date(today); d.setDate(d.getDate()+i);
+    const b = document.createElement("button"); b.type="button";
+    b.innerHTML = `<small>${i===0?"Today":d.toLocaleString("en",{weekday:"short"})}</small><b>${d.getDate()}</b>`;
+    if(iso(d)===selDate) b.classList.add("on");
+    b.onclick = ()=>{ selDate = iso(d); box.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); setMonth(d); loadSlots(); };
+    box.appendChild(b);
+  }
+  setMonth(today);
+}
+const setMonth = d => $("month").textContent = d.toLocaleString("en",{month:"long",year:"numeric"});
+
+/* ---------- time slots ---------- */
+async function loadSlots(){
+  time = ""; let taken = [];
+  try{ const r = await fetch(`${API_BASE}/api/slots?date=${selDate}`); if(r.ok) taken = (await r.json()).taken || []; }catch{}
+  const isToday = selDate === iso(today), h = new Date().getHours();
+  $("times").innerHTML = "";
+  SLOTS.forEach(s=>{
+    const b = document.createElement("button"); b.type="button"; b.textContent=s;
+    if(taken.includes(s) || (isToday && +s.slice(0,2) <= h)) b.disabled = true;
+    b.onclick = ()=>{ document.querySelectorAll(".times button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); time=s; };
+    $("times").appendChild(b);
+  });
+}
+
+/* ---------- returning customer auto-fill ---------- */
+let lookedUp = "";
+$("phone").oninput = async e=>{
+  const v = e.target.value = e.target.value.replace(/\D/g,"");
+  if(v.length < 10){ $("welcome").classList.remove("show"); document.querySelectorAll(".svc").forEach(x=>x.classList.remove("last")); lookedUp=""; return; }
+  if(v === lookedUp || !/^9[78]\d{8}$/.test(v)) return;
+  lookedUp = v;
+  try{
+    const d = await (await fetch(`${API_BASE}/api/customer?phone=${v}`)).json();
+    if(!d.found) return;
+    $("name").value = d.name;
+    $("welcomeText").innerHTML = `Welcome back, <b>${d.name.replace(/</g,"&lt;")}</b> · <b>${d.points} points</b>. Just pick a service.`;
+    $("welcome").classList.add("show");
+    document.querySelectorAll(".svc").forEach(x=>x.classList.toggle("last", x.dataset.s === d.lastService));
+  }catch{}
+};
+
+/* ---------- submit ---------- */
+$("form").onsubmit = async e=>{
+  e.preventDefault(); $("err").textContent="";
+  const phone=$("phone").value.trim(), name=$("name").value.trim(),
+        service=(document.querySelector('input[name=service]:checked')||{}).value, date=selDate;
+  if(!/^9[78]\d{8}$/.test(phone)) return $("err").textContent="Enter a valid 10-digit Nepali mobile number.";
+  if(!name) return $("err").textContent="Please enter your name.";
+  if(!service) return $("err").textContent="Please choose a service.";
+  if(!time) return $("err").textContent="Please pick a time.";
+  $("btn").disabled=true; $("btn").textContent="Booking…";
+  try{
+    const r = await fetch(`${API_BASE}/api/book`,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({phone,name,service,date,time})});
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error||"Booking failed");
+    $("form").style.display="none"; $("done").style.display="block";
+    $("pts").textContent=`+${d.pointsEarned} points · Total ${d.totalPoints}`;
+    const nice = new Date(date+"T00:00").toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short"});
+    $("sum").innerHTML = [["Booking ID",d.id],["Name",name],["Service",service],["When",`${nice}, ${time}`]]
+      .map(([k,v])=>`<div><span>${k}</span><b>${String(v).replace(/</g,"&lt;")}</b></div>`).join("");
+    if(d.testSms){ $("test").style.display="block"; $("test").textContent="TEST MODE SMS → "+d.testSms; }
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){ $("err").textContent=err.message; loadSlots(); }
+  finally{ $("btn").disabled=false; $("btn").textContent="Confirm Booking"; }
+};
+
+drawDates(); loadSlots();
+</script>
+</body>
+</html>
