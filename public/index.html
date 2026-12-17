@@ -204,17 +204,17 @@
         <div id="welcomeText"></div>
       </div>
 
-      <div class="step">Service</div>
+      <div class="step">Service <small style="font-weight:400;font-size:11.5px;color:var(--muted)">· pick one or more</small></div>
       <div class="services">
-        <label class="svc" data-s="Nails"><input type="radio" name="service" value="Nails"><div class="tile"><em class="tag">Last</em>
+        <label class="svc" data-s="Nails"><input type="checkbox" name="service" value="Nails"><div class="tile"><em class="tag">Last</em>
           <svg viewBox="0 0 64 64"><use href="#i-nails"/></svg><div><span>Nails</span><small>Gel · Art</small></div></div></label>
-        <label class="svc" data-s="Lash"><input type="radio" name="service" value="Lash"><div class="tile"><em class="tag">Last</em>
+        <label class="svc" data-s="Lash"><input type="checkbox" name="service" value="Lash"><div class="tile"><em class="tag">Last</em>
           <svg viewBox="0 0 64 64"><use href="#i-lash"/></svg><div><span>Lash</span><small>Extensions</small></div></div></label>
-        <label class="svc" data-s="Pedicure"><input type="radio" name="service" value="Pedicure"><div class="tile"><em class="tag">Last</em>
+        <label class="svc" data-s="Pedicure"><input type="checkbox" name="service" value="Pedicure"><div class="tile"><em class="tag">Last</em>
           <svg viewBox="0 0 64 64"><use href="#i-pedi"/></svg><div><span>Pedicure</span><small>Spa · Polish</small></div></div></label>
-        <label class="svc" data-s="Manicure"><input type="radio" name="service" value="Manicure"><div class="tile"><em class="tag">Last</em>
+        <label class="svc" data-s="Manicure"><input type="checkbox" name="service" value="Manicure"><div class="tile"><em class="tag">Last</em>
           <svg viewBox="0 0 64 64"><use href="#i-mani"/></svg><div><span>Manicure</span><small>Classic</small></div></div></label>
-        <label class="svc combo" data-s="All Combo"><input type="radio" name="service" value="All Combo"><div class="tile"><em class="tag">Last</em>
+        <label class="svc combo" data-s="All Combo"><input type="checkbox" name="service" value="All Combo"><div class="tile"><em class="tag">Last</em>
           <svg viewBox="0 0 64 64"><use href="#i-combo"/></svg><div><span>All Combo</span><small>All four services</small></div></div></label>
       </div>
 
@@ -333,6 +333,12 @@ $("ctime").onchange = ()=>{
   $("err").textContent = ""; time = v;
 };
 
+/* ---------- services: multi-select; All Combo is exclusive ---------- */
+document.querySelectorAll('input[name=service]').forEach(i=>i.onchange=()=>{
+  if(!i.checked) return;
+  document.querySelectorAll('input[name=service]').forEach(o=>{
+    if(o!==i && (i.value==="All Combo" || o.value==="All Combo")) o.checked=false; });
+});
 /* ---------- returning customer auto-fill ---------- */
 let lookedUp = "";
 $("phone").oninput = async e=>{
@@ -346,7 +352,7 @@ $("phone").oninput = async e=>{
     $("name").value = d.name;
     $("welcomeText").innerHTML = `Welcome back, <b>${d.name.replace(/</g,"&lt;")}</b> · <b>${d.points} points</b>. Just pick a service.`;
     $("welcome").classList.add("show");
-    document.querySelectorAll(".svc").forEach(x=>x.classList.toggle("last", x.dataset.s === d.lastService));
+    document.querySelectorAll(".svc").forEach(x=>x.classList.toggle("last", (d.lastService||"").split(", ").includes(x.dataset.s)));
   }catch{}
 };
 
@@ -354,7 +360,7 @@ $("phone").oninput = async e=>{
 $("form").onsubmit = async e=>{
   e.preventDefault(); $("err").textContent="";
   const phone=$("phone").value.trim(), name=$("name").value.trim(),
-        service=(document.querySelector('input[name=service]:checked')||{}).value, date=selDate;
+        service=[...document.querySelectorAll('input[name=service]:checked')].map(x=>x.value).join(", "), date=selDate;
   if(!/^9[78]\d{8}$/.test(phone)) return $("err").textContent="Enter a valid 10-digit Nepali mobile number.";
   if(!name) return $("err").textContent="Please enter your name.";
   if(!service) return $("err").textContent="Please choose a service.";

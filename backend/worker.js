@@ -38,10 +38,14 @@ export default {
       let b; try { b = await req.json(); } catch { return json({ error: "Invalid request" }, 400); }
       const phone = String(b.phone || "").replace(/\D/g, "");
       const name = String(b.name || "").trim().slice(0, 80);
-      const { service, date, time } = b;
+      const { date, time } = b;
+      const list = [...new Set((Array.isArray(b.service) ? b.service : String(b.service || "").split(","))
+        .map(x => String(x).trim()).filter(Boolean))];
+      if (list.includes("All Combo") && list.length > 1) return json({ error: "All Combo already includes every service" }, 400);
+      const service = list.join(", ");
       if (!/^9[78]\d{8}$/.test(phone)) return json({ error: "Invalid phone number" }, 400);
       if (!name) return json({ error: "Name is required" }, 400);
-      if (!POINTS[service]) return json({ error: "Invalid service" }, 400);
+      if (!list.length || !list.every(x => POINTS[x])) return json({ error: "Please choose a service." }, 400);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return json({ error: "Invalid date" }, 400);
       if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || "") || time < OPEN || time > CLOSE)
         return json({ error: "Please choose a time between 10:00 and 19:50." }, 400);
@@ -51,7 +55,7 @@ export default {
       if (clash) return json({ error: "Sorry, that time was just booked. Please pick another." }, 409);
 
       const id = "MT" + Date.now().toString(36).toUpperCase().slice(-6);
-      const earned = POINTS[service];
+      const earned = list.reduce((t, x) => t + POINTS[x], 0);
       await env.DB.batch([
         env.DB.prepare("INSERT INTO bookings (id,phone,name,service,date,time,points,status,created_at) VALUES (?,?,?,?,?,?,?, 'confirmed', datetime('now'))")
           .bind(id, phone, name, service, date, time, earned),
