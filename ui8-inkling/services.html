@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — Inkling</title>
+<meta name="description" content="Brand identity, websites, illustration and campaigns by Inkling, a hand-drawn studio in Lisbon.">
+<meta name="theme-color" content="#F2ECDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23FF5A1F'/%3E%3Cpath d='M20 40c6-14 12-18 24-16' stroke='%231B1A17' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=39">
+</head>
+<body class="inner page-services">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n">
+      <animate class="boil" attributeName="seed" values="1;2;3;4" dur="0.48s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+  </filter>
+  <filter id="wobble-lg">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n">
+      <animate class="boil" attributeName="seed" values="3;6;9" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+  </filter>
+  <filter id="watercolor" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.5"/>
+  </filter>
+  <!-- Hand-drawn icon set: use with <svg class="ico"><use href="#i-name"/></svg> -->
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44 C23 36 22 30 24 26"/><path d="M14 16 C13 7 34 5 34 16 C34 24 25 27 23 26 C17 25 14 21 14 16 Z" fill="#FF5A1F"/><path d="M19 13 C20 11 22 10 24 10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 4 L28 18 L43 18 L31 27 L36 42 L24 33 L12 42 L17 27 L5 18 L20 18 Z" fill="#FFE14D"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M4 24 L44 8 L30 42 L23 28 Z" fill="#fff"/><path d="M23 28 L44 8"/><path d="M4 40 C8 38 10 36 14 36" stroke-dasharray="2 5"/></symbol>
+  <symbol id="i-path" viewBox="0 0 48 48"><path d="M6 40 C14 40 12 26 22 26 C32 26 30 10 42 8" stroke-dasharray="3 5"/><circle cx="6" cy="40" r="4" fill="#FF5A1F"/><path d="M38 4 L44 8 L40 14"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 48 48"><path d="M24 6 C38 6 44 16 42 24 C40 30 33 28 31 32 C29 37 34 42 26 42 C12 42 5 33 6 22 C7 12 15 6 24 6 Z" fill="#FFE14D"/><circle cx="16" cy="20" r="3.5" fill="#FF5A1F"/><circle cx="25" cy="14" r="3.5" fill="#2F5BEA"/><circle cx="34" cy="19" r="3.5" fill="#FF9DB5"/><circle cx="15" cy="31" r="3.5" fill="#3E8E5A"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 48 48"><circle cx="17" cy="18" r="9" fill="#FF9DB5"/><circle cx="33" cy="22" r="9" fill="#A9C7FF"/><path d="M5 44 C6 34 12 30 17 30 C22 30 26 33 27 38"/><path d="M23 44 C24 37 28 34 33 34 C39 34 43 38 44 44"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 6 C34 6 38 14 36 21 C35 26 30 28 30 33 L18 33 C18 28 13 26 12 21 C10 14 14 6 24 6 Z" fill="#FFE14D"/><path d="M18 38 L30 38 M20 43 L28 43"/><path d="M21 22 L24 18 L27 22"/></symbol>
+  <symbol id="i-window" viewBox="0 0 48 48"><path d="M5 9 L43 8 L44 40 L4 41 Z" fill="#fff"/><path d="M5 17 L43 16"/><circle cx="10" cy="12.5" r="1.5" fill="#1B1A17"/><circle cx="15" cy="12.5" r="1.5" fill="#1B1A17"/><path d="M12 26 L30 25 M12 32 L24 32"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 4 C25 18 30 23 44 24 C30 25 25 30 24 44 C23 30 18 25 4 24 C18 23 23 18 24 4 Z" fill="#A9C7FF"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 48 48"><path d="M8 20 L30 9 L31 39 L8 29 Z" fill="#C8E6B5"/><path d="M8 20 L4 21 L4 28 L8 29"/><path d="M14 31 L17 42 L22 41 L20 33"/><path d="M36 18 C39 20 39 27 36 30 M40 13 C45 18 45 30 40 35"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42 C10 32 4 24 6 15 C8 7 19 6 24 15 C29 6 40 7 42 15 C44 24 38 32 24 42 Z" fill="#FF9DB5"/></symbol>
+  <symbol id="i-env" viewBox="0 0 48 48"><path d="M4 12 L44 11 L44 38 L4 38 Z" fill="#fff"/><path d="M4 12 L24 27 L44 11"/></symbol>
+</svg>
+<nav class="binder" aria-label="Sketchbook sections"><a href="index.html" class="binder__tab" style="--c:#F2ECDF">Home</a><a href="work.html" class="binder__tab" style="--c:#FFE14D">Work</a><a href="about.html" class="binder__tab" style="--c:#FF9DB5">About</a><a href="services.html" class="binder__tab is-on" style="--c:#A9C7FF" aria-current="page">Services</a><a href="lab.html" class="binder__tab" style="--c:#C8E6B5">Lab</a><a href="play.html" class="binder__tab" style="--c:#FFB38A">Play</a><a href="contact.html" class="binder__tab" style="--c:#FFE14D">Contact</a><button class="binder__tab binder__snd sound" type="button" aria-pressed="false" aria-label="Toggle pencil sounds"><span class="eq"><span></span><span></span><span></span><span></span></span><b>sound</b></button></nav>
+
+<main id="main">
+
+<section class="ph" aria-labelledby="ph-title">
+  <div class="ph__art" aria-hidden="true"><svg viewBox="0 0 300 300"><path d="M70 240 L95 70 L120 240 Z" fill="#FFE14D"/><path d="M130 240 L150 90 L170 240 Z" fill="#FF9DB5"/><path d="M180 240 L205 60 L230 240 Z" fill="#A9C7FF"/><rect x="50" y="230" width="200" height="40" rx="18" fill="#2F5BEA"/></svg></div>
+  <p class="hand ph__kicker"><svg class="ico"><use href="#i-bulb"/></svg>what we do</p>
+  <h1 class="ph__title" id="ph-title"><span class="line"><span class="w">Four</span> <span class="w">things,</span></span><span class="line"><span class="w">done</span> <em class="w">properly.</em></span></h1>
+  <p class="ph__lede">No forty-item menu. Just the four things we are genuinely great at, and the way we price them.</p>
+</section>
+<section class="svlist" aria-label="Services">
+  <article class="svrow reveal" style="--c:#FFE14D">
+    <div class="svrow__badge"><svg class="ico"><use href="#i-star"/></svg></div>
+    <div><h2>Brand identity</h2><p>Strategy, naming, logo, type, colour, voice — and a brand book people actually open.</p></div>
+    <ul><li>Workshops & positioning</li><li>Naming</li><li>Logo & type system</li><li>Colour, pattern, illustration</li><li>Brand book + templates</li></ul>
+    <dl><div><dt class="hand">takes</dt><dd>6–10 wks</dd></div><div><dt class="hand">budget</dt><dd>from €18k</dd></div></dl>
+  </article>
+  <article class="svrow reveal" style="--c:#FF9DB5">
+    <div class="svrow__badge"><svg class="ico"><use href="#i-window"/></svg></div>
+    <div><h2>Websites</h2><p>Design and build, from a one-pager to a full shop. Fast, accessible and a little bit playful.</p></div>
+    <ul><li>UX & wireframes</li><li>Art direction</li><li>Custom code or Webflow</li><li>Motion & micro-games</li><li>Launch + care plan</li></ul>
+    <dl><div><dt class="hand">takes</dt><dd>8–14 wks</dd></div><div><dt class="hand">budget</dt><dd>from €24k</dd></div></dl>
+  </article>
+  <article class="svrow reveal" style="--c:#A9C7FF">
+    <div class="svrow__badge"><svg class="ico"><use href="#i-spark"/></svg></div>
+    <div><h2>Illustration & motion</h2><p>Mascots, icon sets, explainer films and the tiny animations that make people smile.</p></div>
+    <ul><li>Characters & mascots</li><li>Icon sets</li><li>Editorial illustration</li><li>Animated loops & films</li></ul>
+    <dl><div><dt class="hand">takes</dt><dd>3–8 wks</dd></div><div><dt class="hand">budget</dt><dd>from €8k</dd></div></dl>
+  </article>
+  <article class="svrow reveal" style="--c:#C8E6B5">
+    <div class="svrow__badge"><svg class="ico"><use href="#i-mega"/></svg></div>
+    <div><h2>Campaigns</h2><p>Launches, posters, social and out-of-home — one idea, carried everywhere.</p></div>
+    <ul><li>Big idea & copy</li><li>Posters & OOH</li><li>Social kits</li><li>Launch events</li></ul>
+    <dl><div><dt class="hand">takes</dt><dd>4–10 wks</dd></div><div><dt class="hand">budget</dt><dd>from €12k</dd></div></dl>
+  </article>
+</section>
+
+<section class="est" aria-labelledby="est-title">
+  <header class="section-head"><p class="hand section-head__kicker"><svg class="ico"><use href="#i-mix"/></svg>back-of-napkin maths</p>
+  <h2 id="est-title" class="section-title">Sketch your <em>budget</em></h2><p class="lab__how">Tick what you need, pick a size. It's a napkin, not a quote — but it's honest.</p></header>
+  <div class="est__grid">
+    <form class="est__form" onsubmit="return false">
+      <fieldset><legend class="hand">I need…</legend>
+        <label class="tick"><input type="checkbox" value="18" checked><span>Brand identity</span></label>
+        <label class="tick"><input type="checkbox" value="24"><span>Website</span></label>
+        <label class="tick"><input type="checkbox" value="8"><span>Illustration & motion</span></label>
+        <label class="tick"><input type="checkbox" value="12"><span>Campaign</span></label>
+      </fieldset>
+      <fieldset><legend class="hand">how big?</legend>
+        <div class="sizes" role="radiogroup">
+          <label><input type="radio" name="sz" value=".7"><span>corner shop</span></label>
+          <label><input type="radio" name="sz" value="1" checked><span>growing team</span></label>
+          <label><input type="radio" name="sz" value="1.6"><span>big & bold</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="napkin" aria-live="polite">
+      <p class="hand napkin__k">roughly…</p>
+      <p class="napkin__n">€<b class="est-lo">18</b>k – <b class="est-hi">24</b>k</p>
+      <p class="napkin__w hand"><span class="est-wk">6–10</span> weeks, give or take a coffee</p>
+      <div class="napkin__stack" aria-hidden="true"></div>
+      <a class="btn btn--ink" href="contact.html">Send us this napkin →</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-title">
+  <header class="section-head"><p class="hand section-head__kicker"><svg class="ico"><use href="#i-hands"/></svg>asked a lot</p>
+  <h2 id="faq-title" class="section-title">Good <em>questions</em></h2></header>
+  <div class="faq__wrap"><figure class="faq__art" aria-hidden="true"><svg viewBox="0 0 320 360" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 300 C60 220 90 150 160 140 C230 130 270 210 255 300 Z" fill="#FFE14D"/>
+<path d="M115 205 q10 -12 20 0 M185 200 q10 -12 20 0"/><path d="M140 245 q20 14 40 0"/>
+<path d="M95 300 l-10 40 M225 300 l10 40 M70 340 h30 M220 340 h30"/>
+<path d="M255 230 l40 -60" /><path d="M287 160 l18 -26 l10 7 l-18 26 z" fill="#FF9DB5"/>
+<g class="faq__q"><path d="M70 60 q0 -30 30 -30 q30 0 30 28 q0 20 -25 28 v14" stroke="#FF5A1F"/><circle cx="105" cy="122" r="3" fill="#FF5A1F"/></g>
+<g class="faq__q faq__q--2"><path d="M190 70 q0 -20 20 -20 q20 0 20 18 q0 14 -16 18 v10" stroke="#3D6BFF"/><circle cx="214" cy="112" r="2.5" fill="#3D6BFF"/></g>
+<path d="M30 110 l8 -8 M28 90 h10 M250 40 l6 -10" stroke-width="3"/></svg>
+<figcaption class="hand">still curious? <a href="contact.html">ask us ↗</a></figcaption></figure>
+  <div class="faq__list">
+<details class="faq__i"><summary>Do you work with small businesses?<span class="faq__plus" aria-hidden="true"></span></summary><p>All the time. Half our favourite projects are bakeries, clinics and shops. We scale the process, not the care.</p></details>
+<details class="faq__i"><summary>Can you only do the logo?<span class="faq__plus" aria-hidden="true"></span></summary><p>Yes — we have a two-week "Mark" sprint for that. You get the logo, colours and a one-page guide.</p></details>
+<details class="faq__i"><summary>Do you build what you design?<span class="faq__plus" aria-hidden="true"></span></summary><p>We do. Two of the eleven of us are developers, so the wobbly bits survive launch.</p></details>
+<details class="faq__i"><summary>How do payments work?<span class="faq__plus" aria-hidden="true"></span></summary><p>Usually 40% to start, 30% at the halfway review, 30% at launch. Small projects: half and half.</p></details>
+<details class="faq__i"><summary>Will we see the sketches?<span class="faq__plus" aria-hidden="true"></span></summary><p>You will see every sketch. It is kind of our whole thing.</p></details>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cover">
+    <div class="foot__top">
+      <div class="foot__cta">
+        <p class="hand foot__k">the back cover</p>
+        <h2 class="foot__h">Let's fill the <em>next page.</em></h2>
+        <a class="btn btn--marker" href="contact.html">Start a project ✎</a>
+      </div>
+      <form class="foot__letter" onsubmit="this.classList.add('is-done');return false">
+        <label for="nl" class="hand">one sketch a month, by post-ish</label>
+        <div class="foot__field"><input id="nl" type="email" placeholder="you@email.com" autocomplete="email" required><button type="submit" aria-label="Subscribe">→</button></div>
+        <p class="hand foot__thanks" aria-live="polite">you're on the list ✶</p>
+      </form>
+    </div>
+    <div class="foot__cols">
+      <div><p class="hand foot__ck">pages</p><ul><li><a href="index.html">Sketchbook</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="hand foot__ck">say hi</p><ul><li><a href="mailto:hello@inkling.studio">hello@inkling.studio</a></li><li><a href="tel:+351210000000">+351 21 000 0000</a></li><li>Rua das Flores 28, Lisbon</li></ul></div>
+      <div><p class="hand foot__ck">elsewhere</p><ul><li><a href="#">Instagram</a></li><li><a href="#">Dribbble</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <a class="foot__up" href="#main" aria-label="Back to the first page"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 48 V14 M18 26 L30 13 L42 26"/></svg><span class="hand">back to p. 01</span></a>
+    </div>
+    <div class="foot__base">
+      <svg class="logo-mark foot__mark" viewBox="0 0 44 48" aria-hidden="true"><path class="logo-drop" d="M22 3 C27 12 37 20 37 30 C37 39 30 45 22 45 C13 45 7 39 7 30 C7 20 17 12 22 3 Z"/><circle class="logo-eye" cx="19" cy="33" r="1.8"/><circle class="logo-eye" cx="27" cy="33" r="1.8"/></svg>
+      <p class="hand">drawn by hand in Lisbon · © 2026 Inkling</p>
+      <span class="foot__stamp" aria-hidden="true">✶ ink ✶</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="#FFE14D"/><path d="M6 34 L10 22 L18 30 Z" fill="#F2D7B0"/><path d="M6 34 L8 28 L12 32 Z" fill="#1B1A17"/><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="none" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/site.js?v=39" defer></script>
+<script src="js/dividers.js?v=39" defer></script>
+<script src="js/pencil-sound.js?v=39" defer></script>
+<script src="js/doodle.js?v=39" defer></script>
+<script src="js/perf.js?v=39" defer></script>
+<script src="js/transition.js?v=39" defer></script>
+</body>
+</html>

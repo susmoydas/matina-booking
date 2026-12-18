@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Inkling</title>
+<meta name="description" content="Write to Inkling, a hand-drawn brand and digital studio in Lisbon.">
+<meta name="theme-color" content="#F2ECDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23FF5A1F'/%3E%3Cpath d='M20 40c6-14 12-18 24-16' stroke='%231B1A17' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=39">
+</head>
+<body class="inner page-contact">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n">
+      <animate class="boil" attributeName="seed" values="1;2;3;4" dur="0.48s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+  </filter>
+  <filter id="wobble-lg">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n">
+      <animate class="boil" attributeName="seed" values="3;6;9" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+  </filter>
+  <filter id="watercolor" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.5"/>
+  </filter>
+  <!-- Hand-drawn icon set: use with <svg class="ico"><use href="#i-name"/></svg> -->
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44 C23 36 22 30 24 26"/><path d="M14 16 C13 7 34 5 34 16 C34 24 25 27 23 26 C17 25 14 21 14 16 Z" fill="#FF5A1F"/><path d="M19 13 C20 11 22 10 24 10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 4 L28 18 L43 18 L31 27 L36 42 L24 33 L12 42 L17 27 L5 18 L20 18 Z" fill="#FFE14D"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M4 24 L44 8 L30 42 L23 28 Z" fill="#fff"/><path d="M23 28 L44 8"/><path d="M4 40 C8 38 10 36 14 36" stroke-dasharray="2 5"/></symbol>
+  <symbol id="i-path" viewBox="0 0 48 48"><path d="M6 40 C14 40 12 26 22 26 C32 26 30 10 42 8" stroke-dasharray="3 5"/><circle cx="6" cy="40" r="4" fill="#FF5A1F"/><path d="M38 4 L44 8 L40 14"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 48 48"><path d="M24 6 C38 6 44 16 42 24 C40 30 33 28 31 32 C29 37 34 42 26 42 C12 42 5 33 6 22 C7 12 15 6 24 6 Z" fill="#FFE14D"/><circle cx="16" cy="20" r="3.5" fill="#FF5A1F"/><circle cx="25" cy="14" r="3.5" fill="#2F5BEA"/><circle cx="34" cy="19" r="3.5" fill="#FF9DB5"/><circle cx="15" cy="31" r="3.5" fill="#3E8E5A"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 48 48"><circle cx="17" cy="18" r="9" fill="#FF9DB5"/><circle cx="33" cy="22" r="9" fill="#A9C7FF"/><path d="M5 44 C6 34 12 30 17 30 C22 30 26 33 27 38"/><path d="M23 44 C24 37 28 34 33 34 C39 34 43 38 44 44"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 6 C34 6 38 14 36 21 C35 26 30 28 30 33 L18 33 C18 28 13 26 12 21 C10 14 14 6 24 6 Z" fill="#FFE14D"/><path d="M18 38 L30 38 M20 43 L28 43"/><path d="M21 22 L24 18 L27 22"/></symbol>
+  <symbol id="i-window" viewBox="0 0 48 48"><path d="M5 9 L43 8 L44 40 L4 41 Z" fill="#fff"/><path d="M5 17 L43 16"/><circle cx="10" cy="12.5" r="1.5" fill="#1B1A17"/><circle cx="15" cy="12.5" r="1.5" fill="#1B1A17"/><path d="M12 26 L30 25 M12 32 L24 32"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 4 C25 18 30 23 44 24 C30 25 25 30 24 44 C23 30 18 25 4 24 C18 23 23 18 24 4 Z" fill="#A9C7FF"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 48 48"><path d="M8 20 L30 9 L31 39 L8 29 Z" fill="#C8E6B5"/><path d="M8 20 L4 21 L4 28 L8 29"/><path d="M14 31 L17 42 L22 41 L20 33"/><path d="M36 18 C39 20 39 27 36 30 M40 13 C45 18 45 30 40 35"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42 C10 32 4 24 6 15 C8 7 19 6 24 15 C29 6 40 7 42 15 C44 24 38 32 24 42 Z" fill="#FF9DB5"/></symbol>
+  <symbol id="i-env" viewBox="0 0 48 48"><path d="M4 12 L44 11 L44 38 L4 38 Z" fill="#fff"/><path d="M4 12 L24 27 L44 11"/></symbol>
+</svg>
+<nav class="binder" aria-label="Sketchbook sections"><a href="index.html" class="binder__tab" style="--c:#F2ECDF">Home</a><a href="work.html" class="binder__tab" style="--c:#FFE14D">Work</a><a href="about.html" class="binder__tab" style="--c:#FF9DB5">About</a><a href="services.html" class="binder__tab" style="--c:#A9C7FF">Services</a><a href="lab.html" class="binder__tab" style="--c:#C8E6B5">Lab</a><a href="play.html" class="binder__tab" style="--c:#FFB38A">Play</a><a href="contact.html" class="binder__tab is-on" style="--c:#FFE14D" aria-current="page">Contact</a><button class="binder__tab binder__snd sound" type="button" aria-pressed="false" aria-label="Toggle pencil sounds"><span class="eq"><span></span><span></span><span></span><span></span></span><b>sound</b></button></nav>
+
+<main id="main">
+
+<section class="ph ph--contact" aria-labelledby="ph-title">
+  <div class="ph__art" aria-hidden="true"><svg viewBox="0 0 300 300"><rect x="50" y="90" width="200" height="140" rx="16" fill="#FFFDF7"/><path d="M50 100 L150 170 L250 100" fill="none"/><rect x="195" y="105" width="38" height="44" rx="4" fill="#FF9DB5"/><path d="M60 60 q20 -20 40 0" fill="none"/></svg></div>
+  <p class="hand ph__kicker"><svg class="ico"><use href="#i-env"/></svg>write to us</p>
+  <h1 class="ph__title" id="ph-title"><span class="line"><span class="w">Got</span> <span class="w">a</span> <span class="w">wobbly</span></span><span class="line"><span class="w">idea?</span> <em class="w">Say hi.</em></span></h1>
+</section>
+<section class="cgrid">
+  <form class="letter letter--page" novalidate>
+    <span class="stamp" aria-hidden="true">✶<small>INK</small></span>
+    <p class="letter__line">Hi Inkling, my name is
+      <label class="visually-hidden" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="your name" required>
+      from <label class="visually-hidden" for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization" placeholder="company">
+      and I'd love help with
+      <label class="visually-hidden" for="f-what">Project type</label>
+      <select id="f-what" name="what"><option>a brand identity</option><option>a website</option><option>illustration &amp; motion</option><option>a campaign</option><option>something else</option></select>.
+      We'd like to launch around <label class="visually-hidden" for="f-when">Launch</label><select id="f-when" name="when"><option>this spring</option><option>this summer</option><option>this autumn</option><option>whenever it's right</option></select>.
+      You can reach me at <label class="visually-hidden" for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>.
+    </p>
+    <label class="letter__ps"><span class="hand">p.s.</span><textarea name="msg" rows="3" placeholder="anything else? links, dreams, deadlines…"></textarea></label>
+    <button class="btn btn--marker" type="submit">Seal &amp; send ✉︎</button>
+    <p class="letter__status hand" role="status" aria-live="polite"></p>
+  </form>
+  <aside class="studio">
+    <div class="studio__card">
+      <p class="hand studio__k">the studio</p>
+      <p class="studio__addr">Rua das Flores 28, 2º<br>1200-195 Lisboa, Portugal</p>
+      <p class="studio__open"><span class="studio__dot"></span><span class="studio-state">checking the lights…</span></p>
+      <p class="studio__time hand">it's <b class="studio-clock">--:--</b> in Lisbon</p>
+    </div>
+    <div class="studio__card studio__card--map" aria-label="Hand-drawn map to the studio">
+      <svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="#C8E6B5"/>
+        <g class="doodle"><path d="M0 150 Q80 120 150 150 T300 130" fill="none" stroke="#A9C7FF" stroke-width="22"/><path d="M40 0 L90 220 M0 70 L300 40 M200 0 L170 220" fill="none" stroke="#FFFDF7" stroke-width="10"/>
+        <path d="M180 60 C180 44 200 44 200 60 C200 72 190 80 190 88 C190 80 180 72 180 60 Z" fill="#FF5A1F"/><text x="208" y="62" class="map-t">us!</text><text x="20" y="190" class="map-t">the river</text></g></svg>
+    </div>
+    <div class="studio__card"><p class="hand studio__k">or just</p><p><a class="link-hand" href="mailto:hello@inkling.studio">hello@inkling.studio</a><br><a class="link-hand" href="tel:+351210000000">+351 21 000 0000</a></p></div>
+  </aside>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cover">
+    <div class="foot__top">
+      <div class="foot__cta">
+        <p class="hand foot__k">the back cover</p>
+        <h2 class="foot__h">Let's fill the <em>next page.</em></h2>
+        <a class="btn btn--marker" href="contact.html">Start a project ✎</a>
+      </div>
+      <form class="foot__letter" onsubmit="this.classList.add('is-done');return false">
+        <label for="nl" class="hand">one sketch a month, by post-ish</label>
+        <div class="foot__field"><input id="nl" type="email" placeholder="you@email.com" autocomplete="email" required><button type="submit" aria-label="Subscribe">→</button></div>
+        <p class="hand foot__thanks" aria-live="polite">you're on the list ✶</p>
+      </form>
+    </div>
+    <div class="foot__cols">
+      <div><p class="hand foot__ck">pages</p><ul><li><a href="index.html">Sketchbook</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="hand foot__ck">say hi</p><ul><li><a href="mailto:hello@inkling.studio">hello@inkling.studio</a></li><li><a href="tel:+351210000000">+351 21 000 0000</a></li><li>Rua das Flores 28, Lisbon</li></ul></div>
+      <div><p class="hand foot__ck">elsewhere</p><ul><li><a href="#">Instagram</a></li><li><a href="#">Dribbble</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <a class="foot__up" href="#main" aria-label="Back to the first page"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 48 V14 M18 26 L30 13 L42 26"/></svg><span class="hand">back to p. 01</span></a>
+    </div>
+    <div class="foot__base">
+      <svg class="logo-mark foot__mark" viewBox="0 0 44 48" aria-hidden="true"><path class="logo-drop" d="M22 3 C27 12 37 20 37 30 C37 39 30 45 22 45 C13 45 7 39 7 30 C7 20 17 12 22 3 Z"/><circle class="logo-eye" cx="19" cy="33" r="1.8"/><circle class="logo-eye" cx="27" cy="33" r="1.8"/></svg>
+      <p class="hand">drawn by hand in Lisbon · © 2026 Inkling</p>
+      <span class="foot__stamp" aria-hidden="true">✶ ink ✶</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="#FFE14D"/><path d="M6 34 L10 22 L18 30 Z" fill="#F2D7B0"/><path d="M6 34 L8 28 L12 32 Z" fill="#1B1A17"/><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="none" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/site.js?v=39" defer></script>
+<script src="js/dividers.js?v=39" defer></script>
+<script src="js/pencil-sound.js?v=39" defer></script>
+<script src="js/doodle.js?v=39" defer></script>
+<script src="js/perf.js?v=39" defer></script>
+<script src="js/transition.js?v=39" defer></script>
+</body>
+</html>

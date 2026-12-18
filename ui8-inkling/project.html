@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunday Bakehouse — Inkling</title>
+<meta name="description" content="Case study: a warm, hand-drawn identity and packaging system for Sunday Bakehouse in Lisbon.">
+<meta name="theme-color" content="#F2ECDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23FF5A1F'/%3E%3Cpath d='M20 40c6-14 12-18 24-16' stroke='%231B1A17' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=39">
+</head>
+<body class="inner page-work">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n">
+      <animate class="boil" attributeName="seed" values="1;2;3;4" dur="0.48s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+  </filter>
+  <filter id="wobble-lg">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n">
+      <animate class="boil" attributeName="seed" values="3;6;9" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+  </filter>
+  <filter id="watercolor" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.5"/>
+  </filter>
+  <!-- Hand-drawn icon set: use with <svg class="ico"><use href="#i-name"/></svg> -->
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44 C23 36 22 30 24 26"/><path d="M14 16 C13 7 34 5 34 16 C34 24 25 27 23 26 C17 25 14 21 14 16 Z" fill="#FF5A1F"/><path d="M19 13 C20 11 22 10 24 10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 4 L28 18 L43 18 L31 27 L36 42 L24 33 L12 42 L17 27 L5 18 L20 18 Z" fill="#FFE14D"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M4 24 L44 8 L30 42 L23 28 Z" fill="#fff"/><path d="M23 28 L44 8"/><path d="M4 40 C8 38 10 36 14 36" stroke-dasharray="2 5"/></symbol>
+  <symbol id="i-path" viewBox="0 0 48 48"><path d="M6 40 C14 40 12 26 22 26 C32 26 30 10 42 8" stroke-dasharray="3 5"/><circle cx="6" cy="40" r="4" fill="#FF5A1F"/><path d="M38 4 L44 8 L40 14"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 48 48"><path d="M24 6 C38 6 44 16 42 24 C40 30 33 28 31 32 C29 37 34 42 26 42 C12 42 5 33 6 22 C7 12 15 6 24 6 Z" fill="#FFE14D"/><circle cx="16" cy="20" r="3.5" fill="#FF5A1F"/><circle cx="25" cy="14" r="3.5" fill="#2F5BEA"/><circle cx="34" cy="19" r="3.5" fill="#FF9DB5"/><circle cx="15" cy="31" r="3.5" fill="#3E8E5A"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 48 48"><circle cx="17" cy="18" r="9" fill="#FF9DB5"/><circle cx="33" cy="22" r="9" fill="#A9C7FF"/><path d="M5 44 C6 34 12 30 17 30 C22 30 26 33 27 38"/><path d="M23 44 C24 37 28 34 33 34 C39 34 43 38 44 44"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 6 C34 6 38 14 36 21 C35 26 30 28 30 33 L18 33 C18 28 13 26 12 21 C10 14 14 6 24 6 Z" fill="#FFE14D"/><path d="M18 38 L30 38 M20 43 L28 43"/><path d="M21 22 L24 18 L27 22"/></symbol>
+  <symbol id="i-window" viewBox="0 0 48 48"><path d="M5 9 L43 8 L44 40 L4 41 Z" fill="#fff"/><path d="M5 17 L43 16"/><circle cx="10" cy="12.5" r="1.5" fill="#1B1A17"/><circle cx="15" cy="12.5" r="1.5" fill="#1B1A17"/><path d="M12 26 L30 25 M12 32 L24 32"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 4 C25 18 30 23 44 24 C30 25 25 30 24 44 C23 30 18 25 4 24 C18 23 23 18 24 4 Z" fill="#A9C7FF"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 48 48"><path d="M8 20 L30 9 L31 39 L8 29 Z" fill="#C8E6B5"/><path d="M8 20 L4 21 L4 28 L8 29"/><path d="M14 31 L17 42 L22 41 L20 33"/><path d="M36 18 C39 20 39 27 36 30 M40 13 C45 18 45 30 40 35"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42 C10 32 4 24 6 15 C8 7 19 6 24 15 C29 6 40 7 42 15 C44 24 38 32 24 42 Z" fill="#FF9DB5"/></symbol>
+  <symbol id="i-env" viewBox="0 0 48 48"><path d="M4 12 L44 11 L44 38 L4 38 Z" fill="#fff"/><path d="M4 12 L24 27 L44 11"/></symbol>
+</svg>
+<nav class="binder" aria-label="Sketchbook sections"><a href="index.html" class="binder__tab" style="--c:#F2ECDF">Home</a><a href="work.html" class="binder__tab is-on" style="--c:#FFE14D" aria-current="page">Work</a><a href="about.html" class="binder__tab" style="--c:#FF9DB5">About</a><a href="services.html" class="binder__tab" style="--c:#A9C7FF">Services</a><a href="lab.html" class="binder__tab" style="--c:#C8E6B5">Lab</a><a href="play.html" class="binder__tab" style="--c:#FFB38A">Play</a><a href="contact.html" class="binder__tab" style="--c:#FFE14D">Contact</a><button class="binder__tab binder__snd sound" type="button" aria-pressed="false" aria-label="Toggle pencil sounds"><span class="eq"><span></span><span></span><span></span><span></span></span><b>sound</b></button></nav>
+
+<main id="main">
+
+<article class="case">
+<header class="ph ph--case">
+  <div class="ph__art" aria-hidden="true"><svg viewBox="0 0 300 300"><rect x="40" y="60" width="150" height="120" rx="14" fill="#FFE14D" transform="rotate(-8 115 120)"/><rect x="110" y="120" width="150" height="120" rx="14" fill="#A9C7FF" transform="rotate(6 185 180)"/><circle cx="118" cy="58" r="12" fill="#FF5A1F"/><circle cx="190" cy="118" r="12" fill="#FF5A1F"/><path d="M150 180 q20 -30 50 -10" fill="none"/></svg></div>
+  <a class="hand back-link" href="work.html">← back to the wall</a>
+  <h1 class="ph__title" id="ph-title"><span class="line"><span class="w">Sunday</span></span><span class="line"><em class="w">Bakehouse</em></span></h1>
+  <dl class="case__meta">
+    <div><dt class="hand">client</dt><dd>Sunday Bakehouse, Lisbon</dd></div>
+    <div><dt class="hand">year</dt><dd>2026</dd></div>
+    <div><dt class="hand">we did</dt><dd>Identity, packaging, signage, website</dd></div>
+    <div><dt class="hand">team</dt><dd>Marta, Kofi, Ana</dd></div>
+  </dl>
+</header>
+
+<figure class="case__cover reveal"><svg class="" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FFB38A"/><g class="doodle"><circle cx="200" cy="140" r="70" fill="#FFE14D"/><path d="M130 220 Q200 120 270 220" fill="#FF5A1F"/><path d="M60 250 L340 250"/><path d="M160 120 q8-10 16 0 M224 120 q8-10 16 0"/></g></svg><figcaption class="hand">the first sketch Kofi showed them</figcaption></figure>
+
+<section class="case__cols">
+  <div class="reveal"><p class="hand case__k">the brief</p><h2>A neighbourhood bakery that looked like a chain.</h2></div>
+  <div class="reveal"><p>Rita's family has baked on the same corner since 1987. Their sourdough is the best in the city; their old logo came free with the cash register. They wanted something that felt as warm as the shop smells at 7am — without losing the regulars.</p>
+  <p>We spent two early mornings behind the counter, sketching customers, ovens and the way Rita folds paper bags. Everything we made came from those pages.</p></div>
+</section>
+
+<section class="compare-wrap" aria-labelledby="cmp-title">
+  <header class="section-head"><p class="hand section-head__kicker"><svg class="ico"><use href="#i-spark"/></svg>sketch vs. final</p>
+  <h2 id="cmp-title" class="section-title">Drag to see it <em>grow up</em></h2></header>
+  <div class="compare">
+    <div class="compare__final">
+      <svg viewBox="0 0 800 450" aria-hidden="true"><rect width="800" height="450" fill="#FFB38A"/>
+      <g class="doodle"><rect x="230" y="90" width="340" height="300" rx="30" fill="#FFFDF7"/><circle cx="400" cy="200" r="70" fill="#FFE14D"/><path d="M330 290 Q400 200 470 290" fill="#FF5A1F"/><text x="400" y="350" text-anchor="middle" class="cmp-wm">Sunday</text></g></svg>
+    </div>
+    <div class="compare__sketch">
+      <svg viewBox="0 0 800 450" aria-hidden="true"><rect width="800" height="450" fill="#FFFDF7"/>
+      <g class="sketchy"><rect x="230" y="90" width="340" height="300" rx="30"/><rect x="236" y="96" width="336" height="296" rx="28"/><circle cx="400" cy="200" r="70"/><circle cx="404" cy="196" r="66"/><path d="M330 290 Q400 200 470 290"/><path d="M336 288 Q402 206 466 292"/><path d="M340 350 L460 350 M350 360 L450 358"/></g>
+      <text x="610" y="120" class="cmp-note">sun = morning?</text><text x="80" y="360" class="cmp-note">box from a bag fold</text></svg>
+    </div>
+    <span class="compare__handle" aria-hidden="true"></span>
+    <label class="visually-hidden" for="cmp">Reveal sketch or final</label>
+    <input id="cmp" class="compare__range" type="range" min="0" max="100" value="50">
+    <span class="compare__tag compare__tag--l hand">sketch</span><span class="compare__tag compare__tag--r hand">final</span>
+  </div>
+</section>
+
+<section class="case__cols">
+  <div class="reveal"><p class="hand case__k">the idea</p><h2>The sun comes up over the counter.</h2></div>
+  <div class="reveal"><p>The mark is a loaf rising like a morning sun — drawn once by hand, then redrawn sixty times until it worked on a 16px favicon and a four-metre awning. The bag fold became the box shape. Rita's handwriting became the menu font.</p></div>
+</section>
+
+<section class="gallery" aria-label="Project images">
+  <figure class="reveal" style="--r:-2deg"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FFE9A3"/><g class="doodle"><path d="M110 70 L290 70 L310 260 L90 260 Z" fill="#FFFDF7"/><path d="M150 70 C150 20 250 20 250 70" fill="none"/><circle cx="200" cy="160" r="34" fill="#FFE14D"/><path d="M168 200 Q200 150 232 200" fill="#FF5A1F"/></g></svg><figcaption class="hand">paper bags</figcaption></figure>
+  <figure class="reveal" style="--r:2deg"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#A9C7FF"/><g class="doodle"><path d="M60 110 L340 110 L320 150 L80 150 Z" fill="#FF5A1F"/><path d="M80 150 L80 270 M320 150 L320 270"/><rect x="130" y="180" width="140" height="90" fill="#FFFDF7"/><text x="200" y="137" text-anchor="middle" class="cmp-wm cmp-wm--sm">Sunday</text></g></svg><figcaption class="hand">the awning</figcaption></figure>
+  <figure class="reveal" style="--r:-1deg"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#C8E6B5"/><g class="doodle"><rect x="130" y="40" width="140" height="230" rx="24" fill="#1B1A17"/><rect x="142" y="62" width="116" height="190" rx="10" fill="#FFFDF7"/><circle cx="200" cy="120" r="26" fill="#FFE14D"/><path d="M160 180 L240 180 M160 200 L220 200 M160 220 L230 220"/></g></svg><figcaption class="hand">order-ahead site</figcaption></figure>
+</section>
+
+<section class="results reveal" aria-label="Results">
+  <ul class="stats">
+    <li><b data-count="38" data-suffix="%">0</b><span class="hand">more sales in six months</span></li>
+    <li><b data-count="3">0</b><span class="hand">new shops opened since</span></li>
+    <li><b data-count="12" data-suffix="k">0</b><span class="hand">tote bags sold (!)</span></li>
+  </ul>
+  <blockquote class="quote"><p>“They drew our bakery better than we could describe it. Customers now ask for the tote bags by name.”</p><footer class="hand">— Rita Alves, owner</footer></blockquote>
+</section>
+
+<a class="next-case" href="work.html">
+  <span class="hand">next on the wall</span>
+  <b>Northbound <em>Outfitters</em> →</b>
+  <span class="next-case__img"><svg class="" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#A9C7FF"/><g class="doodle"><path d="M80 220 L200 70 L320 220 Z" fill="#2F5BEA"/><path d="M150 220 L230 120 L310 220" fill="#F2ECDF"/><circle cx="320" cy="70" r="22" fill="#FFE14D"/><path d="M40 230 L360 230"/></g></svg></span>
+</a>
+</article>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cover">
+    <div class="foot__top">
+      <div class="foot__cta">
+        <p class="hand foot__k">the back cover</p>
+        <h2 class="foot__h">Let's fill the <em>next page.</em></h2>
+        <a class="btn btn--marker" href="contact.html">Start a project ✎</a>
+      </div>
+      <form class="foot__letter" onsubmit="this.classList.add('is-done');return false">
+        <label for="nl" class="hand">one sketch a month, by post-ish</label>
+        <div class="foot__field"><input id="nl" type="email" placeholder="you@email.com" autocomplete="email" required><button type="submit" aria-label="Subscribe">→</button></div>
+        <p class="hand foot__thanks" aria-live="polite">you're on the list ✶</p>
+      </form>
+    </div>
+    <div class="foot__cols">
+      <div><p class="hand foot__ck">pages</p><ul><li><a href="index.html">Sketchbook</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="hand foot__ck">say hi</p><ul><li><a href="mailto:hello@inkling.studio">hello@inkling.studio</a></li><li><a href="tel:+351210000000">+351 21 000 0000</a></li><li>Rua das Flores 28, Lisbon</li></ul></div>
+      <div><p class="hand foot__ck">elsewhere</p><ul><li><a href="#">Instagram</a></li><li><a href="#">Dribbble</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <a class="foot__up" href="#main" aria-label="Back to the first page"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 48 V14 M18 26 L30 13 L42 26"/></svg><span class="hand">back to p. 01</span></a>
+    </div>
+    <div class="foot__base">
+      <svg class="logo-mark foot__mark" viewBox="0 0 44 48" aria-hidden="true"><path class="logo-drop" d="M22 3 C27 12 37 20 37 30 C37 39 30 45 22 45 C13 45 7 39 7 30 C7 20 17 12 22 3 Z"/><circle class="logo-eye" cx="19" cy="33" r="1.8"/><circle class="logo-eye" cx="27" cy="33" r="1.8"/></svg>
+      <p class="hand">drawn by hand in Lisbon · © 2026 Inkling</p>
+      <span class="foot__stamp" aria-hidden="true">✶ ink ✶</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="#FFE14D"/><path d="M6 34 L10 22 L18 30 Z" fill="#F2D7B0"/><path d="M6 34 L8 28 L12 32 Z" fill="#1B1A17"/><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="none" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/site.js?v=39" defer></script>
+<script src="js/dividers.js?v=39" defer></script>
+<script src="js/pencil-sound.js?v=39" defer></script>
+<script src="js/doodle.js?v=39" defer></script>
+<script src="js/perf.js?v=39" defer></script>
+<script src="js/transition.js?v=39" defer></script>
+</body>
+</html>

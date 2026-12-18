@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play — Inkling</title>
+<meta name="description" content="A paper-plane mini game: catch good ideas, ink the critics, beat the studio record.">
+<meta name="theme-color" content="#F2ECDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23FF5A1F'/%3E%3Cpath d='M20 40c6-14 12-18 24-16' stroke='%231B1A17' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=39">
+</head>
+<body class="inner page-play">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n">
+      <animate class="boil" attributeName="seed" values="1;2;3;4" dur="0.48s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+  </filter>
+  <filter id="wobble-lg">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n">
+      <animate class="boil" attributeName="seed" values="3;6;9" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+  </filter>
+  <filter id="watercolor" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.5"/>
+  </filter>
+  <!-- Hand-drawn icon set: use with <svg class="ico"><use href="#i-name"/></svg> -->
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44 C23 36 22 30 24 26"/><path d="M14 16 C13 7 34 5 34 16 C34 24 25 27 23 26 C17 25 14 21 14 16 Z" fill="#FF5A1F"/><path d="M19 13 C20 11 22 10 24 10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 4 L28 18 L43 18 L31 27 L36 42 L24 33 L12 42 L17 27 L5 18 L20 18 Z" fill="#FFE14D"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M4 24 L44 8 L30 42 L23 28 Z" fill="#fff"/><path d="M23 28 L44 8"/><path d="M4 40 C8 38 10 36 14 36" stroke-dasharray="2 5"/></symbol>
+  <symbol id="i-path" viewBox="0 0 48 48"><path d="M6 40 C14 40 12 26 22 26 C32 26 30 10 42 8" stroke-dasharray="3 5"/><circle cx="6" cy="40" r="4" fill="#FF5A1F"/><path d="M38 4 L44 8 L40 14"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 48 48"><path d="M24 6 C38 6 44 16 42 24 C40 30 33 28 31 32 C29 37 34 42 26 42 C12 42 5 33 6 22 C7 12 15 6 24 6 Z" fill="#FFE14D"/><circle cx="16" cy="20" r="3.5" fill="#FF5A1F"/><circle cx="25" cy="14" r="3.5" fill="#2F5BEA"/><circle cx="34" cy="19" r="3.5" fill="#FF9DB5"/><circle cx="15" cy="31" r="3.5" fill="#3E8E5A"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 48 48"><circle cx="17" cy="18" r="9" fill="#FF9DB5"/><circle cx="33" cy="22" r="9" fill="#A9C7FF"/><path d="M5 44 C6 34 12 30 17 30 C22 30 26 33 27 38"/><path d="M23 44 C24 37 28 34 33 34 C39 34 43 38 44 44"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 6 C34 6 38 14 36 21 C35 26 30 28 30 33 L18 33 C18 28 13 26 12 21 C10 14 14 6 24 6 Z" fill="#FFE14D"/><path d="M18 38 L30 38 M20 43 L28 43"/><path d="M21 22 L24 18 L27 22"/></symbol>
+  <symbol id="i-window" viewBox="0 0 48 48"><path d="M5 9 L43 8 L44 40 L4 41 Z" fill="#fff"/><path d="M5 17 L43 16"/><circle cx="10" cy="12.5" r="1.5" fill="#1B1A17"/><circle cx="15" cy="12.5" r="1.5" fill="#1B1A17"/><path d="M12 26 L30 25 M12 32 L24 32"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 4 C25 18 30 23 44 24 C30 25 25 30 24 44 C23 30 18 25 4 24 C18 23 23 18 24 4 Z" fill="#A9C7FF"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 48 48"><path d="M8 20 L30 9 L31 39 L8 29 Z" fill="#C8E6B5"/><path d="M8 20 L4 21 L4 28 L8 29"/><path d="M14 31 L17 42 L22 41 L20 33"/><path d="M36 18 C39 20 39 27 36 30 M40 13 C45 18 45 30 40 35"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42 C10 32 4 24 6 15 C8 7 19 6 24 15 C29 6 40 7 42 15 C44 24 38 32 24 42 Z" fill="#FF9DB5"/></symbol>
+  <symbol id="i-env" viewBox="0 0 48 48"><path d="M4 12 L44 11 L44 38 L4 38 Z" fill="#fff"/><path d="M4 12 L24 27 L44 11"/></symbol>
+</svg>
+<nav class="binder" aria-label="Sketchbook sections"><a href="index.html" class="binder__tab" style="--c:#F2ECDF">Home</a><a href="work.html" class="binder__tab" style="--c:#FFE14D">Work</a><a href="about.html" class="binder__tab" style="--c:#FF9DB5">About</a><a href="services.html" class="binder__tab" style="--c:#A9C7FF">Services</a><a href="lab.html" class="binder__tab" style="--c:#C8E6B5">Lab</a><a href="play.html" class="binder__tab is-on" style="--c:#FFB38A" aria-current="page">Play</a><a href="contact.html" class="binder__tab" style="--c:#FFE14D">Contact</a><button class="binder__tab binder__snd sound" type="button" aria-pressed="false" aria-label="Toggle pencil sounds"><span class="eq"><span></span><span></span><span></span><span></span></span><b>sound</b></button></nav>
+
+<main id="main">
+
+<section class="ph" aria-labelledby="ph-title">
+  <div class="ph__art" aria-hidden="true"><svg viewBox="0 0 300 300"><path d="M50 140 L250 80 L160 230 L140 165 Z" fill="#FFFDF7"/><path d="M140 165 L250 80" fill="none"/><path d="M140 165 L160 230 L170 180 Z" fill="#FF5A1F"/><path d="M40 200 q30 -20 60 0 t60 0" fill="none" stroke-dasharray="6 10"/><circle cx="240" cy="200" r="16" fill="#FFE14D"/></svg></div>
+  <p class="hand ph__kicker"><svg class="ico"><use href="#i-plane"/></svg>the arcade</p>
+  <h1 class="ph__title" id="ph-title"><span class="line"><span class="w">Thirty</span> <span class="w">seconds</span></span><span class="line"><span class="w">of</span> <span class="w">pure</span> <em class="w">procrastination.</em></span></h1>
+  <p class="ph__lede">We made this game on a Friday afternoon instead of doing timesheets. Beat Kofi's record and we'll send you a sticker.</p>
+</section>
+<!-- PLAY: the mini game -->
+<section class="play" id="play" aria-labelledby="play-title">
+  <header class="section-head section-head--light">
+    <p class="hand section-head__kicker"><svg class="ico"><use href="#i-plane"/></svg>take a break</p>
+    <h2 id="play-title" class="section-title">Catch the <em>good ideas</em></h2>
+    <p class="play__how">Fly the paper plane. Grab the light bulbs, dodge or ink-blast the <span class="hand">scope-creep</span> clouds, chain combos. 30 seconds. Beat our designers' best.</p>
+  </header>
+  <div class="play__grid">
+  <div class="game" tabindex="-1">
+    <canvas class="game__canvas" aria-label="Paper plane mini-game. Use arrow keys, mouse or touch to fly."></canvas>
+    <div class="game__hud" aria-live="polite">
+      <span>ideas <b class="hud-score">0</b></span>
+      <span>time <b class="hud-time">30</b></span>
+      <span>combo <b class="hud-combo">x1</b></span>
+      <span>ink <b class="hud-ink">●●●○○</b></span>
+      <span class="hud-lives" aria-label="lives">✎✎✎</span>
+    </div>
+    <div class="game__overlay">
+      <p class="hand game__msg">ready when you are</p>
+      <p class="game__best">studio best: <b class="hud-best">23</b></p>
+      <button class="btn btn--marker game__start" type="button">Fly ✈︎</button>
+      <p class="game__keys">↑ ↓ or mouse / finger to fly · space to shoot ink</p>
+    </div>
+    <button class="game__fire" type="button" aria-label="Shoot ink">ink ✺</button>
+  </div>
+  <aside class="legend" aria-label="How to play">
+    <p class="hand legend__k">field guide</p>
+    <ul>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="12" fill="#FFE14D"/><path d="M18 34h12v6H18z" fill="#ccc"/></svg><b>Light bulb</b><span>+1 · five in a row doubles it</span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h24l-3 24H15z" fill="#FF9DB5"/></svg><b>Coffee</b><span>+3 and two more ink drops</span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5 13 14 1-11 9 4 14-12-8-12 8 4-14L5 18l14-1z" fill="#FFE14D"/></svg><b>Gold star</b><span>idea magnet for 5 seconds</span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15" fill="#FFFDF7"/><path d="M24 26V16M24 26l7 3"/></svg><b>Alarm clock</b><span>+5 seconds on the timer</span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30 L34 14 L42 12 L38 20 L10 36Z" fill="#E8412C"/></svg><b>Red pen</b><span>a critic — it chases you. Ink it!</span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="26" r="10" fill="#5B5750"/><circle cx="28" cy="20" r="12" fill="#5B5750"/><circle cx="36" cy="28" r="9" fill="#5B5750"/></svg><b>Scope creep</b><span>costs a pencil — or shoot it with ink</span></li>
+    </ul>
+    <p class="legend__best hand">studio best <b class="hud-best2">23</b> · can you beat Kofi?</p>
+  </aside>
+  </div>
+</section>
+<section class="arcade-notes" aria-labelledby="an-title">
+  <header class="section-head"><p class="hand section-head__kicker"><svg class="ico"><use href="#i-bulb"/></svg>pro tips</p>
+  <h2 id="an-title" class="section-title">How the studio <em>plays it</em></h2></header>
+  <ol class="tips">
+    <li style="--c:#FFE14D;--r:-2deg"><b>Chain the bulbs.</b><p>Five in a row doubles every catch after it. Ten triples it. Don't get greedy near clouds.</p></li>
+    <li style="--c:#FF9DB5;--r:1.5deg"><b>Save your ink.</b><p>Red pens follow you. Clouds don't. Spend ink on the critics, dodge the rest.</p></li>
+    <li style="--c:#A9C7FF;--r:-1deg"><b>Clocks first.</b><p>Every alarm clock buys five seconds. Kofi's record run grabbed seven of them.</p></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cover">
+    <div class="foot__top">
+      <div class="foot__cta">
+        <p class="hand foot__k">the back cover</p>
+        <h2 class="foot__h">Let's fill the <em>next page.</em></h2>
+        <a class="btn btn--marker" href="contact.html">Start a project ✎</a>
+      </div>
+      <form class="foot__letter" onsubmit="this.classList.add('is-done');return false">
+        <label for="nl" class="hand">one sketch a month, by post-ish</label>
+        <div class="foot__field"><input id="nl" type="email" placeholder="you@email.com" autocomplete="email" required><button type="submit" aria-label="Subscribe">→</button></div>
+        <p class="hand foot__thanks" aria-live="polite">you're on the list ✶</p>
+      </form>
+    </div>
+    <div class="foot__cols">
+      <div><p class="hand foot__ck">pages</p><ul><li><a href="index.html">Sketchbook</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="hand foot__ck">say hi</p><ul><li><a href="mailto:hello@inkling.studio">hello@inkling.studio</a></li><li><a href="tel:+351210000000">+351 21 000 0000</a></li><li>Rua das Flores 28, Lisbon</li></ul></div>
+      <div><p class="hand foot__ck">elsewhere</p><ul><li><a href="#">Instagram</a></li><li><a href="#">Dribbble</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <a class="foot__up" href="#main" aria-label="Back to the first page"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 48 V14 M18 26 L30 13 L42 26"/></svg><span class="hand">back to p. 01</span></a>
+    </div>
+    <div class="foot__base">
+      <svg class="logo-mark foot__mark" viewBox="0 0 44 48" aria-hidden="true"><path class="logo-drop" d="M22 3 C27 12 37 20 37 30 C37 39 30 45 22 45 C13 45 7 39 7 30 C7 20 17 12 22 3 Z"/><circle class="logo-eye" cx="19" cy="33" r="1.8"/><circle class="logo-eye" cx="27" cy="33" r="1.8"/></svg>
+      <p class="hand">drawn by hand in Lisbon · © 2026 Inkling</p>
+      <span class="foot__stamp" aria-hidden="true">✶ ink ✶</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="#FFE14D"/><path d="M6 34 L10 22 L18 30 Z" fill="#F2D7B0"/><path d="M6 34 L8 28 L12 32 Z" fill="#1B1A17"/><path d="M6 34 L10 22 L28 4 L36 12 L18 30 Z" fill="none" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js?v=39" defer></script>
+<script src="js/dividers.js?v=39" defer></script>
+<script src="js/pencil-sound.js?v=39" defer></script>
+<script src="js/doodle.js?v=39" defer></script>
+<script src="js/perf.js?v=39" defer></script>
+<script src="js/transition.js?v=39" defer></script>
+</body>
+</html>
